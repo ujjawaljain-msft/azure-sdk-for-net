@@ -1628,6 +1628,159 @@ namespace Azure.ResourceManager.Storage.Models
                 serializedAdditionalRawData: null);
         }
 
+        /// <summary> Initializes a new instance of <see cref="Storage.ConnectorData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="tags"> The tags. </param>
+        /// <param name="location"> The location. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Storage.ConnectorData"/> instance for mocking. </returns>
+        public static ConnectorData ConnectorData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, ConnectorProperties properties = null)
+        {
+            tags ??= new Dictionary<string, string>();
+
+            return new ConnectorData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                properties,
+                serializedAdditionalRawData: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.ConnectorProperties"/>. </summary>
+        /// <param name="uniqueId"> System-generated identifier for the Storage Connector. Not a valid input parameter when creating. </param>
+        /// <param name="state"> State - Active or Inactive. Whether or not the Storage Connector should start as active (default: Active) (While set to false on the Storage Connector, all data plane requests using this Storage Connector fail, and this Storage Connector is not billed if it would be otherwise.). </param>
+        /// <param name="creationTime"> System-generated creation time for the Storage Connector. Not a valid input parameter when creating. </param>
+        /// <param name="description"> Arbitrary description of this Storage Connector. Max 250 characters. </param>
+        /// <param name="testConnection"> Test connection to backing data source before creating the storage connector. </param>
+        /// <param name="dataSourceType"> The source of the backing data source. </param>
+        /// <param name="source">
+        /// Information about how to communicate with and authenticate to the backing data store.
+        /// Please note <see cref="Source"/> is the base class. According to the scenario, a derived class of the base class might need to be assigned here, or this property needs to be casted to one of the possible derived classes.
+        /// The available derived classes include <see cref="DataShareSource"/>.
+        /// </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Models.ConnectorProperties"/> instance for mocking. </returns>
+        public static ConnectorProperties ConnectorProperties(string uniqueId = null, ConnectorState? state = null, string creationTime = null, string description = null, bool? testConnection = null, DataSourceType dataSourceType = default, Source source = null, ResourceProvisioningState? provisioningState = null)
+        {
+            return new ConnectorProperties(
+                uniqueId,
+                state,
+                creationTime,
+                description,
+                testConnection,
+                dataSourceType,
+                source,
+                provisioningState,
+                serializedAdditionalRawData: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.ConnectorPatch"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.ConnectorPatch"/> instance for mocking. </returns>
+        public static ConnectorPatch ConnectorPatch(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, ConnectorPropertiesUpdate properties = null, IDictionary<string, string> tags = null)
+        {
+            tags ??= new Dictionary<string, string>();
+
+            return new ConnectorPatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                tags,
+                serializedAdditionalRawData: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.TestConnectionResponse"/>. </summary>
+        /// <param name="storageConnectorMethodName"> Indicates the method used to validate the connection to the backing data store. Valid values are `GetBlob` and `ListBlobs` for failure, and `TestExistingConnection` for success. </param>
+        /// <param name="storageConnectorErrorMessage"> A string representing the error received from the backing data store. Format will vary depending on the data store type and will be capped at 1 MB in size. The error message will be empty if the connection was successful. </param>
+        /// <param name="storageConnectorRequestId"> The request Id associated with the request sent to the backing data store for validation. </param>
+        /// <returns> A new <see cref="Models.TestConnectionResponse"/> instance for mocking. </returns>
+        public static TestConnectionResponse TestConnectionResponse(string storageConnectorMethodName = null, string storageConnectorErrorMessage = null, string storageConnectorRequestId = null)
+        {
+            return new TestConnectionResponse(storageConnectorMethodName, storageConnectorErrorMessage, storageConnectorRequestId, serializedAdditionalRawData: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Storage.DataShareData"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="tags"> The tags. </param>
+        /// <param name="location"> The location. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <returns> A new <see cref="Storage.DataShareData"/> instance for mocking. </returns>
+        public static DataShareData DataShareData(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, IDictionary<string, string> tags = null, AzureLocation location = default, DataShareProperties properties = null)
+        {
+            tags ??= new Dictionary<string, string>();
+
+            return new DataShareData(
+                id,
+                name,
+                resourceType,
+                systemData,
+                tags,
+                location,
+                properties,
+                serializedAdditionalRawData: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.DataShareProperties"/>. </summary>
+        /// <param name="dataShareIdentifier"> System-generated identifier for the Storage DataShare. Not a valid input parameter when creating. </param>
+        /// <param name="description"> Arbitrary description of this Data Share. Max 250 characters. </param>
+        /// <param name="dataShareUri"> The DataShare URI to be shared with the consumer. URI Format - 'azds://&lt;location&gt;:&lt;dataShareName&gt;:&lt;dataShareIdentifier&gt;'. </param>
+        /// <param name="accessPolicies"> List of access policies that specify the permission allowed to a managed identity. </param>
+        /// <param name="assets"> List of assets that specify the properties of the shared resources. </param>
+        /// <param name="provisioningState"> The status of the last operation. </param>
+        /// <returns> A new <see cref="Models.DataShareProperties"/> instance for mocking. </returns>
+        public static DataShareProperties DataShareProperties(string dataShareIdentifier = null, string description = null, string dataShareUri = null, IEnumerable<DataShareAccessPolicy> accessPolicies = null, IEnumerable<DataShareAsset> assets = null, ResourceProvisioningState? provisioningState = null)
+        {
+            accessPolicies ??= new List<DataShareAccessPolicy>();
+            assets ??= new List<DataShareAsset>();
+
+            return new DataShareProperties(
+                dataShareIdentifier,
+                description,
+                dataShareUri,
+                accessPolicies?.ToList(),
+                assets?.ToList(),
+                provisioningState,
+                serializedAdditionalRawData: null);
+        }
+
+        /// <summary> Initializes a new instance of <see cref="Models.DataSharePatch"/>. </summary>
+        /// <param name="id"> The id. </param>
+        /// <param name="name"> The name. </param>
+        /// <param name="resourceType"> The resourceType. </param>
+        /// <param name="systemData"> The systemData. </param>
+        /// <param name="properties"> The resource-specific properties for this resource. </param>
+        /// <param name="tags"> Resource tags. </param>
+        /// <returns> A new <see cref="Models.DataSharePatch"/> instance for mocking. </returns>
+        public static DataSharePatch DataSharePatch(ResourceIdentifier id = null, string name = null, ResourceType resourceType = default, SystemData systemData = null, DataSharePropertiesUpdate properties = null, IDictionary<string, string> tags = null)
+        {
+            tags ??= new Dictionary<string, string>();
+
+            return new DataSharePatch(
+                id,
+                name,
+                resourceType,
+                systemData,
+                properties,
+                tags,
+                serializedAdditionalRawData: null);
+        }
+
         /// <summary> Initializes a new instance of <see cref="T:Azure.ResourceManager.Storage.FileShareData" />. </summary>
         /// <param name="id"> The id. </param>
         /// <param name="name"> The name. </param>

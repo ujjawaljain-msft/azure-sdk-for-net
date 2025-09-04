@@ -285,5 +285,29 @@ namespace Azure.ResourceManager.Storage.Mocking
             StorageTaskAssignmentResource.ValidateResourceId(id);
             return new StorageTaskAssignmentResource(Client, id);
         }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="ConnectorResource"/> along with the instance operations that can be performed on it but with no data.
+        /// You can use <see cref="ConnectorResource.CreateResourceIdentifier" /> to create a <see cref="ConnectorResource"/> <see cref="ResourceIdentifier"/> from its components.
+        /// </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="ConnectorResource"/> object. </returns>
+        public virtual ConnectorResource GetConnectorResource(ResourceIdentifier id)
+        {
+            ConnectorResource.ValidateResourceId(id);
+            return new ConnectorResource(Client, id);
+        }
+
+        /// <summary>
+        /// Gets an object representing a <see cref="DataShareResource"/> along with the instance operations that can be performed on it but with no data.
+        /// You can use <see cref="DataShareResource.CreateResourceIdentifier" /> to create a <see cref="DataShareResource"/> <see cref="ResourceIdentifier"/> from its components.
+        /// </summary>
+        /// <param name="id"> The resource ID of the resource to get. </param>
+        /// <returns> Returns a <see cref="DataShareResource"/> object. </returns>
+        public virtual DataShareResource GetDataShareResource(ResourceIdentifier id)
+        {
+            DataShareResource.ValidateResourceId(id);
+            return new DataShareResource(Client, id);
+        }
     }
 }
